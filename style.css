@@ -1,0 +1,292 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    text-align: center;
+    /* BACKGROUND GAMBAR */
+    background: url('images/bg-hospital.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+#start-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(44, 62, 80, 0.9);
+    z-index: 9999;
+    display: flex;
+    justify-content: center; align-items: center;
+}
+
+.menu-card {
+    padding: 40px;
+    background: white;
+    border: 5px solid #2ecc71;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#game-container {
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.scoreboard-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.score-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    min-width: 100px;
+}
+
+.active-turn {
+    background: #fff9c4 !important;
+    border: 3px solid #fbc02d !important;
+    transform: scale(1.05);
+}
+
+#turn-display {
+    background: #ffeb3b;
+    display: inline-block;
+    padding: 8px 25px;
+    border-radius: 30px;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 15px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 15px;
+}
+
+.tile {
+    width: 70px; height: 70px;
+    background: white;
+    border-radius: 10px;
+    border-bottom: 4px solid #bdc3c7;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.tile-number { position: absolute; top: 5px; left: 5px; font-size: 12px; color: #7f8c8d; }
+
+.player-icon-small { width: 30px; height: 30px; margin: 2px; }
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background: white;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 20px;
+    width: 80%; max-width: 450px;
+}
+
+.opt-btn {
+    width: 100%; margin: 8px 0; padding: 12px;
+    background: #f8f9fa; border: 1px solid #ddd;
+    border-radius: 10px; cursor: pointer;
+}
+
+#dice {
+    font-size: 60px;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+    border: 4px solid #333;
+    display: inline-block;
+    border-radius: 15px;
+    background: white;
+    margin-bottom: 10px;
+    transition: transform 0.1s;
+}
+
+/* Animasi semasa dadu "tengah pusing" */
+.dice-rolling {
+    animation: shake 0.1s infinite;
+    color: #e74c3c;
+    border-color: #e74c3c !important;
+}
+
+@keyframes shake {
+    0% { transform: translate(2px, 2px) rotate(0deg); }
+    25% { transform: translate(-2px, -2px) rotate(5deg); }
+    50% { transform: translate(2px, -2px) rotate(-5deg); }
+    75% { transform: translate(-2px, 2px) rotate(5deg); }
+    100% { transform: translate(2px, 2px) rotate(0deg); }
+}
+.start-btn, #roll-btn {
+    padding: 15px 30px; background: #2ecc71; color: white;
+    border: none; border-radius: 50px; cursor: pointer; font-weight: bold;
+}
+
+/* Warna khas untuk Petak Kecemasan */
+.tile.emergency-tile {
+    background-color: #ffcccc !important; /* Merah jambu lembut */
+    border-color: #ff0000 !important;   /* Border merah terang */
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.tile.emergency-tile::before {
+    content: "⚠️"; /* Simbol amaran */
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    font-size: 14px;
+}
+
+/* Kotak putih Medical Report */
+.victory-card {
+    background: white;
+    border: 5px solid #2ecc71;
+    border-radius: 20px;
+    padding: 20px;
+    width: 90%;
+    max-width: 360px;
+    
+    /* Guna flex column supaya isi dalam pun tersusun elok */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+    /* Pastikan tak terkeluar skrin kalau laptop kecik */
+    max-height: 90vh;
+    overflow-y: auto;
+    
+    /* Buang position fixed/absolute lama kalau ada */
+    position: relative; 
+    margin: 0; 
+}
+
+
+/* Kalau nak tajuk MEDICAL REPORT tu pun lagi lawa */
+.victory-card h1 {
+    font-family: 'Fredoka One', cursive; /* Font gaya game */
+    color: #2ecc71;
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.victory-card p {
+    font-family: 'Poppins', sans-serif; /* Font moden */
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2c3e50; /* Warna biru gelap professional */
+    text-transform: uppercase; /* Buat huruf besar semua */
+    letter-spacing: 1px; /* Jarakkan sikit huruf */
+    margin: 15px 0;
+    
+    /* Efek Glow Nipis */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    
+    /* Animasi sikit supaya dia "berdenyut" lembut */
+    animation: pulseText 2s infinite;
+}
+
+@keyframes pulseText {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+/* Pastikan butang "Next Shift" nampak jelas */
+.victory-card button {
+    background: #2ecc71;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 10px;
+    position: sticky; /* Butang akan sentiasa ada di bawah modal */
+    bottom: 0;
+}
+
+.rank-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px; /* Padding lebih kecil */
+    margin: 2px 0;      /* Margin lebih rapat */
+    background: #f1f8e9;
+    border-radius: 10px;
+    font-size: 0.8rem;    /* Font dikecilkan sikit dari 1.2rem */
+    font-weight: bold;
+}
+
+.rank-1 { 
+    background: #fff9c4; 
+    border: 2px solid #fbc02d; 
+    transform: scale(1.02); /* Scale dikecilkan sikit supaya tak makan ruang */
+}
+
+.rank-1::before { content: "🏆 "; }
+
+.p-score-final { color: #2e7d32; }
+
+/* Lapisan gelap belakang */
+#victory-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    
+    /* MAGIK CENTER DI SINI */
+    display: none; /* Akan jadi 'flex' bila dipanggil JS */
+    justify-content: center; /* Center mendatar */
+    align-items: center;     /* Center menegak */
+}
+
+#emergency-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 0, 0, 0.4); /* Warna merah telus */
+    z-index: 999999; /* Paling atas sekali */
+    display: none; /* Sorok secara default */
+    pointer-events: none; /* Supaya kita tetap boleh klik benda lain */
+}
+
+/* Animasi berkelip */
+.flash-animation {
+    display: block !important;
+    animation: flash-red 0.5s infinite;
+}
+
+@keyframes flash-red {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.active-player {
+    filter: drop-shadow(0 0 10px #f1c40f);
+    border: 3px solid #f1c40f;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}

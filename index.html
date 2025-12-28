@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Care Board Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="emergency-overlay"></div>
+
+    <div id="start-screen">
+        <div class="menu-card">
+            <h1>🏥 Hospital Adventure</h1>
+            <p>Ready for your shift, Medical Team?</p>
+            <button class="start-btn" onclick="startGame()">START GAME</button>
+        </div>
+    </div>
+
+    <div id="game-container" style="display:none;">
+        <div class="scoreboard-container">
+            <div id="p1-score" class="score-card"><strong>Doctor</strong><br><span class="p-score">100</span>%</div>
+            <div id="p2-score" class="score-card"><strong>Nurse</strong><br><span class="p-score">100</span>%</div>
+            <div id="p3-score" class="score-card"><strong>Patient</strong><br><span class="p-score">100</span>%</div>
+            <div id="p4-score" class="score-card"><strong>Guard</strong><br><span class="p-score">100</span>%</div>
+        </div>
+
+        <h2 id="turn-display">NOW: Player 1</h2>
+        
+        <div id="board"></div>
+
+        <div class="controls">
+            <button id="roll-btn" onclick="openDiceModal()">ROLL DICE</button>
+        </div>
+    </div>
+
+    <div id="dice-modal" class="modal">
+        <div class="modal-content">
+            <div id="dice">?</div>
+            <p id="dice-result">ROLLING....</p>
+        </div>
+    </div>
+
+    <div id="question-modal" class="modal">
+        <div class="modal-content">
+            <h2>PATIENTS CARE QUESTION</h2>
+            <p id="question-text"></p>
+            <div id="options-container"></div>
+        </div>
+    </div>
+
+    <div id="victory-modal" class="modal">
+    <div class="modal-content victory-card">
+        <h1 style="color: #2ecc71;">🏥 MEDICAL REPORT: MISSION ACCOMPLISHED</h1>
+        <p>YAY ALL PATIENT GET DISCHARGED</p>
+        <hr>
+        <div id="ranking-container">
+            </div>
+        <hr>
+        <button class="start-btn" onclick="location.reload()" style="margin-top: 20px;">NEXT SHIFT?</button>
+    </div>
+</div>
+
+<audio id="correct-sound" src="correct.mp3" preload="auto"></audio>
+<audio id="wrong-sound" src="wrong.mp3" preload="auto"></audio>
+<audio id="roll-sound" src="dice.mp3" preload="auto"></audio>
+<audio id="siren-sound" src="siren.mp3" preload="auto"></audio>
+<audio id="bgm-sound" src="background-music.mp3" preload="auto" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
